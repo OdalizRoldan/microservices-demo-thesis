@@ -1,0 +1,40 @@
+# 1. El Deployment (El contenedor físico)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-checkout
+spec:
+  selector:
+    matchLabels:
+      app: postgres-checkout
+  template:
+    metadata:
+      labels:
+        app: postgres-checkout
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:15-alpine
+        ports:
+        - containerPort: 5432
+        env:
+        - name: POSTGRES_USER
+          value: "admin_db"
+        - name: POSTGRES_PASSWORD
+          value: "secretpassword"
+        - name: POSTGRES_DB
+          value: "checkout_transactions"
+---
+# 2. El Service (El cable de red interno)
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-checkout
+spec:
+  type: ClusterIP
+  selector:
+    app: postgres-checkout
+  ports:
+  - name: tcp-postgres
+    port: 5432
+    targetPort: 5432
