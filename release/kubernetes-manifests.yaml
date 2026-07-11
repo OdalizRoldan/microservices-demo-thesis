@@ -861,11 +861,15 @@ spec:
         ports:
         - containerPort: 8080
         readinessProbe:
+          initialDelaySeconds: 90
           periodSeconds: 5
+          timeoutSeconds: 5
           grpc:
             port: 8080
         livenessProbe:
+          initialDelaySeconds: 90
           periodSeconds: 5
+          timeoutSeconds: 5
           grpc:
             port: 8080
         env:
